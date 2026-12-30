@@ -68,6 +68,15 @@ it.
 1. Delete the spec file (e.g. `~/.config/nvim/lua/plugins/lastbuf-dashboard.lua`).
 2. Run `:Lazy clean` (or restart Neovim).
 
+## Behaviour notes
+
+- The aborted-`:qa` recovery (resetting the exiting flag on a later
+  `BufEnter`/`CmdlineLeave`) is a deliberate improvement over the original
+  local autocmd block, which never reset the flag and so suppressed the
+  dashboard for the rest of the session. Both reset paths are covered by
+  the test suite (`tests/test_06_shutdown.lua`,
+  `tests/test_12_cmdlineleave.lua`).
+
 ## Behaviour change vs the source block
 
 The source block set a global "exiting" flag on `ExitPre`/`VimLeavePre` but
