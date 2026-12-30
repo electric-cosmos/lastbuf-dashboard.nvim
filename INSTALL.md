@@ -31,13 +31,15 @@ Notes:
 Validation on macOS/nix is a later phase; the specs below are written but
 not yet tested on those platforms.
 
-Fill `<PUBLIC_MIRROR_URL>` with the owner's public mirror of this repo
-(e.g. a GitHub/Codeberg mirror URL), then:
+The public mirror of this repo is
+<https://github.com/electric-cosmos/lastbuf-dashboard.nvim>. The LAN
+Forgejo repo remains primary; the GitHub repo is a read-only push mirror
+synced automatically on push. Install from the mirror with:
 
 ```lua
 -- ~/.config/nvim/lua/plugins/lastbuf-dashboard.lua (LazyVim)
 return {
-  "<PUBLIC_MIRROR_URL>",
+  "electric-cosmos/lastbuf-dashboard.nvim", -- lazy resolves this to GitHub
   opts = {},
   dependencies = { "folke/snacks.nvim" },
 }
@@ -61,14 +63,14 @@ Remove: delete the spec file, then `:Lazy clean`.
 ### home-manager / nixvim with `buildVimPlugin`
 
 ```nix
-# fill <PUBLIC_MIRROR_URL>, <REV> (a commit or tag sha) and <HASH>
+# fill <REV> (a commit or tag sha, e.g. "v0.1.1") and <HASH>
 # (run once with lib.fakeHash and copy the expected hash from the error)
 lastbuf-dashboard = pkgs.vimUtils.buildVimPlugin {
   pname = "lastbuf-dashboard";
-  version = "0.1.0";
+  version = "0.1.1";
   src = pkgs.fetchgit {
-    url = "<PUBLIC_MIRROR_URL>";
-    rev = "<REV>";
+    url = "https://github.com/electric-cosmos/lastbuf-dashboard.nvim";
+    rev = "v0.1.1";
     hash = "<HASH>";
   };
   # snacks.nvim must be available; with nixvim add it to
