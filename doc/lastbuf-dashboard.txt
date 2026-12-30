@@ -1,0 +1,75 @@
+*lastbuf-dashboard.txt*   Open the Snacks dashboard on last-buffer delete
+
+Author: lastbuf-dashboard.nvim contributors          *lastbuf-dashboard.nvim*
+License: MIT (see LICENSE)
+
+This plugin opens the |snacks.nvim| dashboard when the last editing buffer
+is deleted, reproducing the behaviour of a well-known one-liner config
+block, restructured as a standalone lazy.nvim plugin.
+
+1. ABOUT                                    *lastbuf-dashboard-about*
+When your last "editing" buffer is deleted (:bdelete, :bwipeout, ...), the
+dashboard is opened so you are not left staring at an empty placeholder.
+"Editing" buffer rules (identical to the source block):
+- buffers with a non-empty 'buftype' (help, terminal, quickfix, nofile,
+  ...) never count;
+- a modified buffer counts;
+- an empty, unmodified placeholder ([No Name] with a single empty line)
+  does not count;
+- anything else that is listed counts.
+
+The dashboard is NOT opened while:
+- neovim is shutting down (ExitPre/VimLeavePre);
+- a session is loading (vim.g.SessionLoad);
+- a floating window is focused;
+- a snacks dashboard window is already shown.
+
+2. REQUIREMENTS                          *lastbuf-dashboard-requirements*
+- Neovim >= 0.10
+- folke/snacks.nvim with the dashboard enabled
+
+3. SETUP                                    *lastbuf-dashboard-setup*
+With lazy.nvim (e.g. as a LazyVim plugin spec): >
+    {
+      "lastbuf-dashboard.nvim",
+      opts = {}, -- or pass a table of options (see below)
+      dependencies = { "folke/snacks.nvim" },
+    }
+<
+M.setup(opts) is idempotent: it clears and recreates the plugin's augroup
+("lastbuf_dashboard"). There is no plugin/ autoload file; setup() is the
+only entry point (lazy.nvim `opts = {}` calls it for you).
+
+4. OPTIONS                                *lastbuf-dashboard-options*
+All options are optional; defaults shown: >
+    {
+      enabled = true,          -- false => setup() registers nothing
+      open = function()        -- called (via pcall) when the dashboard
+        require("snacks").dashboard()  -- should open
+      end,
+      ignore_buftypes = {},    -- extra buftypes that never count as
+      ignore_filetypes = {},   --   editing buffers; filetypes that never
+    }                          --   count. The built-in rules from section 1
+                               --   always apply; these lists only ADD
+                               --   exclusions.
+
+5. API                                      *lastbuf-dashboard-api*
+M.setup(opts)               enable/configure (idempotent).
+M.maybe_open_dashboard(buf) exported for tests; returns true when the
+                            dashboard was opened.
+M.disable()                 remove all autocmds; stops triggering.
+                            Re-enable with M.setup({ enabled = true }).
+
+6. BEHAVIOUR CHANGES VS THE SOURCE BLOCK   *lastbuf-dashboard-changes*
+This is a 1:1 port of the 'dashboard on last buffer delete' block, with
+ONE deliberate change: the exiting flag is reset on a later BufEnter /
+CmdlineLeave (guarded by v:exiting, so it cannot fire mid-shutdown).
+In the source block the flag was never reset, so after an aborted :qa the
+dashboard would never open again for the rest of the session.
+
+7. GLOBAL STATE                        *lastbuf-dashboard-state*
+The source block used vim.g.dashboard_exiting / vim.g.dashboard_check_pending.
+This plugin keeps that state module-local instead (no vim.g namespace
+needed); vim.g.SessionLoad is still honoured as an external flag.
+
+ vim:tw=78:ts=8:ft=help:norl:
