@@ -26,10 +26,12 @@ Notes:
   machine either fix up `~/.ssh/config` or use the public mirror URL below.
 - Remove: delete the spec file, then `:Lazy clean`.
 
-## 2. MacBook (macOS, LazyVim) and generic Linux — NOT YET VALIDATED
+## 2. MacBook (macOS, LazyVim) and generic Linux
 
-Validation on macOS/nix is a later phase; the specs below are written but
-not yet tested on those platforms.
+The GitHub install below is validated on Linux (clean-room lazy.nvim test:
+the plugin installs from the mirror, checks out v0.1.1, and loads).
+macOS and nix are still untested; the macOS section needs validation in a
+later phase.
 
 The public mirror of this repo is
 <https://github.com/electric-cosmos/lastbuf-dashboard.nvim>. The LAN
@@ -39,9 +41,11 @@ synced automatically on push. Install from the mirror with:
 ```lua
 -- ~/.config/nvim/lua/plugins/lastbuf-dashboard.lua (LazyVim)
 return {
-  "electric-cosmos/lastbuf-dashboard.nvim", -- lazy resolves this to GitHub
-  opts = {},
+  "electric-cosmos/lastbuf-dashboard.nvim",
+  version = "*",
+  lazy = false, -- setup() registers the autocmds, so load at startup
   dependencies = { "folke/snacks.nvim" },
+  opts = {},
 }
 ```
 

@@ -31,9 +31,11 @@ The dashboard is NOT opened while:
 3. SETUP                                    *lastbuf-dashboard-setup*
 With lazy.nvim (e.g. as a LazyVim plugin spec): >
     {
-      "lastbuf-dashboard.nvim",
-      opts = {}, -- or pass a table of options (see below)
+      "electric-cosmos/lastbuf-dashboard.nvim",
+      version = "*",
+      lazy = false, -- setup() registers the autocmds, so load at startup
       dependencies = { "folke/snacks.nvim" },
+      opts = {}, -- or pass a table of options (see below)
     }
 <
 M.setup(opts) is idempotent: it clears and recreates the plugin's augroup

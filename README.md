@@ -37,9 +37,11 @@ or your lazy.nvim spec directory:
 
 ```lua
 return {
-  "lastbuf-dashboard.nvim", -- public mirror: github.com/electric-cosmos/lastbuf-dashboard.nvim; see INSTALL.md
-  opts = {}, -- or pass an options table (below)
+  "electric-cosmos/lastbuf-dashboard.nvim",
+  version = "*",
+  lazy = false, -- setup() registers the autocmds, so load at startup
   dependencies = { "folke/snacks.nvim" },
+  opts = {}, -- or pass an options table (below)
 }
 ```
 
